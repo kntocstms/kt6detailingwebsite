@@ -1,6 +1,6 @@
 # Auto-merge: any pull request opened from a branch in THIS repo (e.g. by ChatGPT Codex)
 # is merged into main right away, then GitHub Pages is told to rebuild the live site.
-# Pull requests from forks (strangers) are ignored.
+# Pull requests from forks (strangers) are ignored. Safe to delete this file to turn auto-merge off.
 name: Auto-merge
 
 on:
