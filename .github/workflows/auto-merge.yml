@@ -1,0 +1,37 @@
+# Auto-merge: any pull request opened from a branch in THIS repo (e.g. by ChatGPT Codex)
+# is merged into main right away, then GitHub Pages is told to rebuild the live site.
+# Pull requests from forks (strangers) are ignored.
+name: Auto-merge
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  merge:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR: ${{ github.event.pull_request.number }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Mark ready if draft
+        if: github.event.pull_request.draft
+        run: gh pr ready "$PR" --repo "$REPO"
+
+      - name: Merge into main
+        run: gh pr merge "$PR" --repo "$REPO" --squash --delete-branch
+
+      - name: Rebuild GitHub Pages
+        run: gh api -X POST "repos/$REPO/pages/builds" || echo "Pages rebuild request failed; it may still rebuild on its own."
