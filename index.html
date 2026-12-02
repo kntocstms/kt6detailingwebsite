@@ -8,18 +8,19 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,"Helvetica Neue",Arial,sans-serif}
 a{color:inherit;text-decoration:none}h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0}
-section{padding:96px 24px;max-width:1120px;margin:auto}
+::selection{background:var(--ac);color:#0a0a0b}:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+section{padding:clamp(56px,7vw,80px) 24px;max-width:1120px;margin:auto}
 .eyebrow{color:var(--ac);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
-h2{font-size:clamp(30px,5vw,48px);margin-bottom:40px;font-weight:600}
+h2{font-size:clamp(30px,5vw,48px);margin-bottom:clamp(28px,3.5vw,40px);font-weight:600;text-wrap:balance}
 .btn{display:inline-block;padding:14px 28px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font:inherit;font-weight:500;transition:.25s;background:none;color:var(--tx)}
 .btn.p{background:var(--tx);color:#000;border-color:var(--tx)}.btn:hover{transform:translateY(-2px);border-color:var(--ac)}
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 24px 14px;background:rgba(10,10,11,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .logo{font-weight:700;letter-spacing:.14em;font-size:14px}.links{display:flex;gap:28px;align-items:center}.links a{color:var(--mut);font-size:14px}.links a:hover{color:var(--tx)}
 #burger{display:none;background:none;border:0;color:var(--tx);font-size:26px}
-@media(max-width:760px){#burger{display:block}.links{position:fixed;top:60px;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;gap:20px;transform:translateY(-120%);transition:.3s;border-bottom:1px solid var(--line)}.links.open{transform:none}}
+@media(max-width:760px){#burger{display:block}.links{position:fixed;top:60px;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;gap:20px;transform:translateY(calc(-100% - 80px));visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s;border-bottom:1px solid var(--line)}.links.open{transform:none;visibility:visible}}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:none;background:radial-gradient(ellipse at 70% 60%,#1d2733 0,transparent 60%),linear-gradient(#0a0a0b,#111114);position:relative;overflow:hidden}
 .hero>div{max-width:1120px;margin:auto;width:100%;position:relative;z-index:2}
-.hero h1{font-size:clamp(40px,8vw,88px);font-weight:600;max-width:760px}.hero p{color:var(--mut);max-width:520px;font-size:18px;margin:24px 0 36px}
+.hero h1{font-size:clamp(40px,8vw,88px);font-weight:600;max-width:760px}.hero p{color:var(--mut);max-width:520px;font-size:18px;margin:24px 0 0}.hero .cities{font-size:12px;letter-spacing:.14em;text-transform:uppercase;max-width:none;margin:16px 0 36px}
 .heroimg{position:absolute;inset:0;z-index:1;display:grid;place-items:end center;padding-bottom:24px;color:#555;font-size:12px;letter-spacing:.15em}.heroimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}.heroimg:has(img)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0b 15%,rgba(10,10,11,.2) 85%)}
 .hero .btn{margin:0 12px 12px 0}
 .cmp{position:relative;aspect-ratio:8/3;border-radius:20px;overflow:hidden;border:1px solid var(--line);user-select:none;--pos:50%}
@@ -31,8 +32,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:
 .note{color:var(--mut);font-size:13px;margin-top:12px}
 .grid{display:grid;gap:20px}.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.3s;cursor:pointer}
-.card:hover,.card.sel{border-color:var(--ac);transform:translateY(-4px)}.card.sel{box-shadow:0 0 0 1px var(--ac)}
+#pkgs .card:hover,.card.sel{border-color:var(--ac)}#pkgs .card:hover{transform:translateY(-4px)}.card{cursor:default}#pkgs .card{cursor:pointer}.card.sel{box-shadow:0 0 0 1px var(--ac)}
 .price{font-size:34px;font-weight:600;margin:10px 0}.price small{font-size:13px;color:var(--mut);font-weight:400}
+#pkgs .card{display:flex;flex-direction:column;padding:24px}#pkgs .card ul{flex:1}.pkg-act{margin:24px 0 0}.pkg-act .btn{padding:10px 20px}
 .card ul{padding:0;margin:16px 0 0;list-style:none;color:var(--mut);font-size:14px}.card li{padding:5px 0;border-top:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.chips span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;color:var(--mut)}
 form{display:grid;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,40px)}
@@ -45,8 +47,17 @@ input:focus,select:focus{outline:1px solid var(--ac)}
 .ph{aspect-ratio:4/3;border-radius:14px;border:1px dashed #3a3a40;display:grid;place-items:center;color:var(--mut);font-size:13px;background:linear-gradient(135deg,#17171a,#101012);transition:.3s;overflow:hidden}
 .ph:hover{transform:scale(1.02);border-color:var(--ac)}.ph img{width:100%;height:100%;object-fit:cover}
 .ic{font-size:26px;color:var(--ac)}
+.g5{grid-template-columns:repeat(5,1fr);gap:24px}.g5 .card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0 0}.g5 h3{font-size:17px;line-height:1.3;font-weight:600}.g5 svg{width:26px;height:26px;display:block;margin-bottom:20px;fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1000px){.g5{grid-template-columns:1fr;gap:0}.g5 .card{display:flex;align-items:center;gap:16px;padding:18px 0}.g5 .card:last-child{border-bottom:1px solid var(--line)}.g5 svg{margin:0;flex:none}}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0}
+.info>div{border-top:1px solid var(--line);padding-top:20px}.info span{font-size:13px;color:var(--mut)}.info p{margin:6px 0 0;font-size:18px}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:24px 48px;align-items:start}.split h2{margin:0}.split .chips{margin-top:24px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}@media(max-width:600px){#gal{grid-template-columns:repeat(2,1fr);gap:12px}#gal .ph{font-size:12px;padding:8px;text-align:center}}
+.pk{grid-template-columns:repeat(4,1fr)}@media(max-width:1100px){.pk{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.pk{grid-template-columns:1fr}}
+footer .g4{grid-template-columns:repeat(4,1fr);gap:32px 20px}@media(max-width:760px){footer .g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.cmp{aspect-ratio:4/3}#transform{height:auto!important}#pin{position:static!important;height:auto!important;padding:clamp(56px,7vw,80px) 24px!important}}
 footer{border-top:1px solid var(--line);padding:56px 24px 32px;color:var(--mut);font-size:14px}footer .grid{max-width:1120px;margin:auto}footer a{display:block;padding:3px 0}footer a:hover{color:var(--tx)}
-.rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 .hero>.herologo{position:absolute;right:max(24px,calc(50% - 540px));top:auto;bottom:5%;transform:none;height:auto;width:min(40vw,460px);max-width:none;margin:0;z-index:1}.herologo svg{width:100%;height:auto;display:block;overflow:visible}.dr{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;animation:dr 1.6s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--i)*.35s + .2s)}.sc{opacity:0;animation:fi 1.4s 1.9s forwards}@keyframes dr{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}@media(max-width:760px){.hero>.herologo{width:84vw;right:-4vw;bottom:3%;opacity:.2}}@media(prefers-reduced-motion:reduce){.dr{animation:none;stroke-dashoffset:0}.sc{animation:none;opacity:1}}.herologo svg{clip-path:inset(0 100% 0 0);animation:wipe 2s cubic-bezier(.6,0,.2,1) .3s forwards}@keyframes wipe{to{clip-path:inset(0 0 0 0)}}@media(prefers-reduced-motion:reduce){.herologo svg{animation:none;clip-path:none}}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -59,11 +70,11 @@ footer{border-top:1px solid var(--line);padding:56px 24px 32px;color:var(--mut);
 <section class="hero" id="home"><div>
 <div class="eyebrow" style="font-size:11px">Mobile detailing · Inland Empire</div>
 <h1>Detailed by hand. Done right.</h1>
-<p>We wash and detail your car at your house. No drop-off, no waiting around.</p><p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:-18px 0 32px">Eastvale · Corona · Norco · Jurupa Valley · Ontario</p>
+<p>We wash and detail your car at your house. No drop-off, no waiting around.</p><p class="cities">Eastvale · Corona · Norco · Jurupa Valley · Ontario</p>
 <a href="#book" class="btn p">Book a detail</a><a href="#services" class="btn">See services</a></div>
 <div class="herologo"><svg viewBox="10 0 500 250" role="img" aria-label="KT6 logo"><path fill="#ffffff" d="M252 214.4C240 231.2 233.7 236 223.5 236C213 236 202.5 227.3 193.8 211.4C185.1 195.2 180.9 184.4 165.6 142.1C159.3 125 156 115.4 148.8 96.2C194.7 57.2 207.9 48.5 221.1 48.5C226.5 48.5 230.4 49.4 238.8 53L249.9 30.8C242.4 27.8 238.5 26.9 233.1 26.9C225.6 26.9 220.5 28.7 213.3 33.8C208.8 36.8 208.8 36.8 170.4 67.7L140.4 92.9C139.5 93.8 135.9 96.5 130.8 100.4L146.4 37.7C155.1 35.3 157.5 33.8 162 28.4C148.5 27.5 141.9 27.2 134.4 27.2C110.7 27.2 91.8 30.5 78.6 36.8C56.1 47.9 43.8 65.6 43.8 87.2C43.8 95 45 99.8 48.9 109.7L73.5 99.2C68.7 87.5 66.9 80.3 66.9 70.7C66.9 49.7 81.9 38.3 109.8 38.3C112.8 38.3 117.9 38.6 124.2 39.2L121.2 50.9C103.2 125.9 98.7 140.9 89.4 161.3C79.5 180.2 68.1 188 51 187.1H39.6L26.4 200H67.5C88.5 200 89.7 200 95.4 197.6C101.4 194.9 108 191.3 114.9 187.1H78.6C115.2 150.5 120 142.7 129.6 105.2L131.7 111.8C133.5 116.9 133.5 117.2 137.1 128.3L142.5 146.3C155.4 188.3 164.4 209 175.2 221.3C188.4 236.3 206.7 244.1 228.9 244.1C238.8 244.1 244.2 243.2 255.3 239Z"/><path fill="#ffffff" d="M213 200C285.3 200 289.8 199.4 314.1 185.9L314.7 183.5C301.2 185.3 282.6 186.5 266.1 186.5C263.7 186.5 258.6 186.2 252.3 185.9C275.4 166.4 282.9 155.6 288 132.8L311.4 38.9C350.4 42.2 350.7 42.2 357 42.2C371.1 42.2 373.2 39.2 380.4 9.8L376.5 5.3C364.2 26.3 362.7 27.8 351.9 27.8C348.9 27.8 342.3 27.5 333 27.2C289.2 25.1 284.4 24.8 273.9 24.8C221.4 24.8 182.4 53.3 182.4 91.7C182.4 101.6 184.5 109.7 189.9 120.2L212.4 105.5C206.7 91.1 205.5 86.3 205.5 77.9C205.5 60.8 213.3 48.2 228 41.3C235.8 37.7 246 36.2 262.8 36.2C269.4 36.2 270.6 36.2 289.8 37.7L265.5 135.5C254.7 179.6 249 187.1 223.5 188.3Z"/><path fill="#8fb4d9" d="M477.6 28.7C469.2 25.4 465 24.5 457.8 24.5C433.5 24.5 410.1 36.2 388.8 59C363.3 86 346.5 125.9 346.5 158.6C346.5 186.2 359.7 202.4 381.9 202.4C419.7 202.4 455.4 173 455.4 141.8C455.4 120.5 441 105.8 420 105.8C412.5 105.8 407.1 107 398.7 110.3C385.8 118.1 376.8 123.5 371.7 126.2C376.5 102.8 381.6 88.7 390 74.6C404.1 51.2 423.6 37.1 441.9 37.1C450.3 37.1 456.3 39.5 464.7 45.5ZM370.8 136.4C384.9 126.2 393.6 122.9 404.4 122.9C420.6 122.9 432.3 135.8 432.3 154.1C432.3 173.6 417.3 190.7 399.6 190.7C381 190.7 369.6 175.1 369.6 149.9C369.6 145.4 369.9 142.4 370.8 136.4Z"/></svg></div></section>
 
-<section id="transform" class="rv" style="max-width:none;padding:0;height:130svh"><div id="pin" style="position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:1120px;margin:auto;padding:70px 24px 24px"><div class="eyebrow">The difference</div><h2>Watch it come clean.</h2>
+<section id="transform" class="rv" style="max-width:none;padding:0;height:130svh"><div id="pin" style="position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:1120px;margin:auto;padding:70px 24px 24px"><h2>Watch it come clean.</h2>
 <div class="cmp" id="cmp">
 <div class="before ph2" id="imgB"></div>
 <div class="after ph2" id="imgA"></div>
@@ -71,12 +82,12 @@ footer{border-top:1px solid var(--line);padding:56px 24px 32px;color:var(--mut);
 </div></div>
 </section>
 
-<section id="services" class="rv"><div class="eyebrow">Services</div><h2>Choose your detail.</h2>
-<div class="grid g4" id="pkgs"></div>
+<section id="services" class="rv"><h2>Choose your detail.</h2>
+<div class="grid pk" id="pkgs"></div>
 <div class="chips" id="addchips"></div>
 <p class="note">Prices are starting prices. Final pricing may vary with vehicle size and condition.</p></section>
 
-<section id="book" class="rv"><div class="eyebrow">Book</div><h2>Request your appointment.</h2>
+<section id="book" class="rv"><h2>Request your appointment.</h2>
 <form id="f"><div class="row"><label>Package<select id="pkg" required></select></label><label>Vehicle size<select id="size"></select></label></div>
 <div><div style="font-size:13px;color:var(--mut);margin-bottom:8px">Add-ons (optional)</div><div class="grid g3" id="adds"></div></div>
 <div class="row"><label>Make<input id="make" required placeholder="e.g. Tesla"></label><label>Model<input id="model" required placeholder="e.g. Model 3"></label></div>
@@ -88,21 +99,21 @@ footer{border-top:1px solid var(--line);padding:56px 24px 32px;color:var(--mut);
 <button class="btn p" type="submit">Submit booking request</button>
 <p class="note" id="msg">This sends a request. Your appointment is not confirmed until we reply.</p></form></section>
 
-<section id="about" class="rv"><div class="eyebrow">Why choose us</div><h2>Detailing, done properly.</h2>
-<div class="grid g3">
-<div class="card"><div class="ic">⌂</div><h3>We come to you</h3></div><div class="card"><div class="ic">◎</div><h3>Attention to detail</h3></div><div class="card"><div class="ic">◷</div><h3>Convenient scheduling</h3></div><div class="card"><div class="ic">✦</div><h3>Quality products &amp; equipment</h3></div><div class="card"><div class="ic">$</div><h3>Affordable premium detailing</h3></div></div></section>
+<section id="about" class="rv"><h2>Detailing, done properly.</h2>
+<div class="grid g5">
+<div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><h3>We come to you</h3></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>Attention to detail</h3></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Convenient scheduling</h3></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><h3>Quality products &amp; equipment</h3></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><h3>Affordable premium detailing</h3></div></div></section>
 
-<section id="gallery" class="rv"><div class="eyebrow">Gallery</div><h2>Our work.</h2><div class="grid g3" id="gal"></div></section>
+<section id="gallery" class="rv"><h2>Our work.</h2><div class="grid g3" id="gal"></div></section>
 
-<section id="reviews" class="rv"><div class="eyebrow">Reviews</div><h2>What clients say.</h2><div class="grid g3" id="rev"></div></section>
+<section id="reviews" class="rv"><h2>What clients say.</h2><div class="grid g3" id="rev"></div></section>
 
-<section id="area" class="rv"><div class="eyebrow">Service area</div><h2>We travel to you.</h2>
-<p style="color:var(--mut);max-width:560px">Fully mobile. No shop visit, no drop-off. We detail at your home across:</p>
-<div class="chips" id="areas"></div></section>
+<section id="area" class="rv split"><h2>We travel to you.</h2>
+<div><p style="color:var(--mut);max-width:560px;margin:0">Fully mobile. No shop visit, no drop-off. We detail at your home across:</p>
+<div class="chips" id="areas"></div></div></section>
 
-<section id="contact" class="rv"><div class="eyebrow">Contact</div><h2>Get in touch.</h2>
-<div class="grid g3"><div class="card" style="cursor:default"><h3>Phone</h3><p id="cPhone" style="color:var(--mut)"></p></div><div class="card" style="cursor:default"><h3>Email</h3><p id="cEmail" style="color:var(--mut)"></p></div><div class="card" style="cursor:default"><h3>Hours</h3><p id="cHours" style="color:var(--mut)"></p></div></div>
-<p style="margin-top:28px"><a href="#book" class="btn p">Book Your Detail</a> <a id="ig" class="btn" target="_blank" rel="noopener">Instagram</a></p></section>
+<section id="contact" class="rv"><h2>Get in touch.</h2>
+<div class="grid g3 info"><div><span>Phone</span><p id="cPhone"></p></div><div><span>Email</span><p id="cEmail"></p></div><div><span>Hours</span><p id="cHours"></p></div></div>
+<p class="actions"><a href="#book" class="btn p">Book Your Detail</a><a id="ig" class="btn" target="_blank" rel="noopener">Instagram</a></p></section>
 
 <footer><div class="grid g4"><div><div class="logo" style="color:var(--tx)" id="fname"></div><p>Mobile car detailing.</p></div>
 <div><b style="color:var(--tx)">Navigate</b><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#book">Book Now</a></div>
@@ -136,7 +147,7 @@ const PHOTOS={hero:"",before:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $("#yr").textContent=new Date().getFullYear();$("#fname").textContent=CONFIG.name.toUpperCase();$("#fn2").textContent=CONFIG.name;
 document.title=CONFIG.name+" | Premium Mobile Car Detailing in Eastvale, CA";
-$("#pkgs").innerHTML=PACKAGES.map(p=>`<div class="card" data-id="${p.id}"><h3>${p.name}</h3><div class="price">$${p.price}<small> starting at</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul><p style="margin:18px 0 0"><a class="btn" href="#book" style="padding:10px 20px">Select</a></p></div>`).join("");
+$("#pkgs").innerHTML=PACKAGES.map(p=>`<div class="card" data-id="${p.id}"><h3>${p.name}</h3><div class="price">$${p.price}<small> starting at</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul><p class="pkg-act"><a class="btn" href="#book">Select</a></p></div>`).join("");
 $("#addchips").innerHTML="<span style='border:0;padding-left:0'>Add-ons:</span>"+ADDONS.map(a=>`<span>${a.n}</span>`).join("");
 $("#pkg").innerHTML=PACKAGES.map(p=>`<option value="${p.id}">${p.name} — from $${p.price}</option>`).join("");
 $("#size").innerHTML=SIZES.map((s,i)=>`<option value="${i}">${s.n}</option>`).join("");
@@ -154,7 +165,7 @@ const st=document.createElement("style");st.textContent=`.car-clean .b,.after .b
 /* nav */
 $("#burger").onclick=()=>$("#links").classList.toggle("open");$$("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
 /* slider */
-const cmp=$("#cmp"),tsec=$("#transform");let tgt=0,cur=0,raf=0;function step(){cur+=(tgt-cur)*.18;cmp.style.setProperty("--pos",cur+"%");raf=Math.abs(tgt-cur)>.1?requestAnimationFrame(step):0}function upd(){const r=tsec.getBoundingClientRect(),t=r.height-innerHeight;tgt=Math.min(1,Math.max(0,(-r.top/t-.02)/.8))*100;if(!raf)raf=requestAnimationFrame(step)}addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+const cmp=$("#cmp"),tsec=$("#transform");let tgt=0,cur=0,raf=0;function step(){cur+=(tgt-cur)*.18;cmp.style.setProperty("--pos",cur+"%");raf=Math.abs(tgt-cur)>.1?requestAnimationFrame(step):0}function upd(){const pin=$("#pin");let q;if(getComputedStyle(pin).position=="sticky"){const r=tsec.getBoundingClientRect();q=(-r.top/(r.height-innerHeight)-.02)/.8}else{const c=cmp.getBoundingClientRect();q=(innerHeight*.85-c.top)/(innerHeight*.6)}tgt=Math.min(1,Math.max(0,q))*100;if(!raf)raf=requestAnimationFrame(step)}addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
 /* select cards */
 function sync(){const id=$("#pkg").value;$$("#pkgs .card").forEach(c=>c.classList.toggle("sel",c.dataset.id==id));calc()}
 $$("#pkgs .card").forEach(c=>c.onclick=()=>{$("#pkg").value=c.dataset.id;sync()});
