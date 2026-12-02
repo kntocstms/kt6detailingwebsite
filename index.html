@@ -84,6 +84,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 32px;color:var(--mut);
 <label>Service address<input id="addr" required autocomplete="street-address"></label>
 <div class="row"><label>Preferred date<input id="date" type="date" required></label><label>Preferred time<select id="time"><option>Morning (8–12)</option><option>Afternoon (12–4)</option><option>Evening (4–7)</option></select></label></div>
 <div class="sum"><div style="color:var(--mut);font-size:13px">Estimated price</div><b id="tot">$0</b><div class="note" id="brk"></div></div>
+<input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 <button class="btn p" type="submit">Submit booking request</button>
 <p class="note" id="msg">This sends a request. Your appointment is not confirmed until we reply.</p></form></section>
 
@@ -115,6 +116,7 @@ const CONFIG={
  name:"KT6 Detailing",                 // business name
  phone:"",                              // e.g. "(951) 555-0123"
  email:"",                              // booking requests go here via the visitor's email app
+ web3formsKey:"f8b0a7e7-e3b2-40c9-96f0-057ca57018fa",                       // booking requests are emailed here: get a free key at web3forms.com using the business email
  formEndpoint:"",                       // optional: Formspree/Square-bridge URL; if set, requests POST here
  instagram:"",                          // e.g. "https://instagram.com/yourhandle"
  hours:"Mon–Sat · hours to be added",
@@ -164,8 +166,12 @@ $("#date").min=new Date().toISOString().split("T")[0];sync();
 /* submit: no fake confirmation */
 $("#f").addEventListener("submit",async e=>{e.preventDefault();const{p,s,ad,t}=calc();
  const body=`Package: ${p.name}\nSize: ${s.n}\nAdd-ons: ${ad.map(a=>a.n).join(", ")||"none"}\nEstimate: from $${t}\nVehicle: ${$("#make").value} ${$("#model").value}\nName: ${$("#name").value}\nPhone: ${$("#phone").value}\nEmail: ${$("#email").value}\nAddress: ${$("#addr").value}\nWhen: ${$("#date").value}, ${$("#time").value}`;
- const m=$("#msg");
- if(CONFIG.formEndpoint){try{const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({summary:body})});m.textContent=r.ok?"Request sent. We will contact you to confirm. It is not confirmed yet.":"Could not send. Please try again."}catch{m.textContent="Could not send. Please try again."}}
+ const m=$("#msg"),btn=$("#f button[type=submit]");
+ if(CONFIG.web3formsKey){btn.disabled=true;m.textContent="Sending…";
+  try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:CONFIG.web3formsKey,subject:`New booking request: ${$("#name").value} (${p.name})`,from_name:CONFIG.name+" Website",replyto:$("#email").value,botcheck:$("#botcheck").checked,message:body})});const j=await r.json().catch(()=>({}));
+   if(r.ok&&j.success){m.textContent="Request sent. We will contact you to confirm. It is not confirmed yet.";$("#f").reset();calc()}else m.textContent="Could not send. Please try again, or call us."}
+  catch{m.textContent="Could not send. Please try again, or call us."}btn.disabled=false}
+ else if(CONFIG.formEndpoint){try{const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({summary:body})});m.textContent=r.ok?"Request sent. We will contact you to confirm. It is not confirmed yet.":"Could not send. Please try again."}catch{m.textContent="Could not send. Please try again."}}
  else if(CONFIG.email){location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Booking request")}&body=${encodeURIComponent(body)}`;m.textContent="Your email app should open with the request. It is not confirmed until we reply."}
  else{m.textContent="Booking destination not set up yet. Request summary (not sent): "+body.replace(/\n/g," | ")}});
 const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.1});$$(".rv").forEach(x=>io.observe(x));
